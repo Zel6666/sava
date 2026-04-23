@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Click Counter</title>
+</head>
+<body>
+    <main>
+        <h1 class="text">skolko ras seva sosal pisu</h1>
+        <p>Clicks: <span id="count">0</span></p>
+        <button id="clickBtn">Click Me!</button>
+    </main>
+
+    <script>
+        let score = localStorage.getItem('clickCount') 
+            ? parseInt(localStorage.getItem('clickCount')) 
+            : 0;
+
+        const display = document.getElementById('count');
+        display.textContent = score;
+
+        document.getElementById('clickBtn').addEventListener('click', function() {
+            score++;
+            display.textContent = score;
+            localStorage.setItem('clickCount', score);
+        });
+    </script>
+</body>
+</html>
